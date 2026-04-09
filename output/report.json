@@ -1,0 +1,98 @@
+{
+  "report_info": {
+    "title": "AI舆情分析报告 - 热搜话题",
+    "topic": "热搜话题",
+    "generated_at": "2026-04-09 23:43:25",
+    "generator": "AI Data Analyst Agent"
+  },
+  "summary": {
+    "topic": "热搜话题",
+    "overall_sentiment": "中性",
+    "confidence": "100.0%",
+    "positive_ratio": "0.0%",
+    "neutral_ratio": "100.0%",
+    "negative_ratio": "0.0%",
+    "trend_description": "市场情绪以中性为主，信息面相对平稳",
+    "top_keywords": [
+      "政策影响",
+      "竞争格局",
+      "公司业绩",
+      "研发投入",
+      "投资价值"
+    ]
+  },
+  "sentiment_analysis": {
+    "positive": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "neutral": {
+      "count": 1,
+      "percentage": 100.0
+    },
+    "negative": {
+      "count": 0,
+      "percentage": 0.0
+    }
+  },
+  "category_analysis": {
+    "综合": {
+      "positive": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "neutral": {
+        "count": 1,
+        "percentage": 100.0
+      },
+      "negative": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "total": 1
+    }
+  },
+  "keywords_analysis": {
+    "top_keywords": [
+      {
+        "keyword": "政策影响",
+        "count": 1
+      },
+      {
+        "keyword": "竞争格局",
+        "count": 1
+      },
+      {
+        "keyword": "公司业绩",
+        "count": 1
+      },
+      {
+        "keyword": "研发投入",
+        "count": 1
+      },
+      {
+        "keyword": "投资价值",
+        "count": 1
+      }
+    ],
+    "by_sentiment": {
+      "positive": {},
+      "neutral": {
+        "政策影响": 1,
+        "竞争格局": 1,
+        "公司业绩": 1,
+        "研发投入": 1,
+        "投资价值": 1
+      },
+      "negative": {}
+    }
+  },
+  "trend_analysis": {
+    "overall_sentiment": "neutral",
+    "confidence": 1.0,
+    "trend_description": "市场情绪以中性为主，信息面相对平稳",
+    "positive_ratio": 0.0,
+    "neutral_ratio": 100.0,
+    "negative_ratio": 0.0
+  }
+}
