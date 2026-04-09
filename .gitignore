@@ -1,12 +1,38 @@
+# 虚拟环境
+venv/
+env/
+.venv/
+
+# Python缓存
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
+.Python
 *.egg-info/
 dist/
 build/
+
+# 测试
 .pytest_cache/
 .coverage
 htmlcov/
+
+# 日志
 *.log
+
+# 系统文件
 .DS_Store
 Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# 数据文件（本地运行产生）
+data/raw_data.json
+processed/
+output/*.png
+output/*.html
+output/*.txt
+output/*.json
