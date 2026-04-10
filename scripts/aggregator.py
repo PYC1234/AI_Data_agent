@@ -34,91 +34,102 @@ class DataAggregator:
         self.stats["sentiment_distribution"] = distribution
         return distribution
 
-    def calculate_category_sentiment(self):
-        """按类别计算情绪"""
-        category_stats = {}
-        for category in self.df["category"].unique():
-            category_df = self.df[self.df["category"] == category]
-            sentiment_counts = category_df["sentiment"].value_counts()
-            category_stats[category] = {
-                label: {"count": int(sentiment_counts.get(label, 0)), "percentage": round(sentiment_counts.get(label, 0) / len(category_df) * 100, 2)} for label in config.SENTIMENT_LABELS
+    def calculate_topic_sentiment(self):
+        """按话题计算情绪"""
+        if "topic" not in self.df.columns:
+            return {}
+        topic_stats = {}
+        for topic in self.df["topic"].unique():
+            topic_df = self.df[self.df["topic"] == topic]
+            sentiment_counts = topic_df["sentiment"].value_counts()
+            topic_stats[topic] = {
+                label: {"count": int(sentiment_counts.get(label, 0))} for label in config.SENTIMENT_LABELS
             }
-            category_stats[category]["total"] = len(category_df)
-        self.stats["category_sentiment"] = category_stats
-        return category_stats
+            topic_stats[topic]["total"] = len(topic_df)
+        self.stats["topic_sentiment"] = topic_stats
+        return topic_stats
 
-    def extract_top_keywords(self, top_n=10):
-        """提取高频关键词"""
-        all_keywords = []
-        for keywords in self.df["keywords"]:
-            if isinstance(keywords, list):
-                all_keywords.extend(keywords)
-        keyword_counter = Counter(all_keywords)
-        top_keywords = keyword_counter.most_common(top_n)
-        self.stats["top_keywords"] = [{"keyword": kw, "count": count} for kw, count in top_keywords]
-        return self.stats["top_keywords"]
-
-    def calculate_keyword_by_sentiment(self):
-        """按情绪统计关键词"""
-        keyword_by_sentiment = {}
-        for sentiment in config.SENTIMENT_LABELS:
-            sentiment_df = self.df[self.df["sentiment"] == sentiment]
-            all_keywords = [kw for kws in sentiment_df["keywords"] if isinstance(kws, list) for kw in kws]
-            keyword_by_sentiment[sentiment] = dict(Counter(all_keywords).most_common(10))
-        self.stats["keyword_by_sentiment"] = keyword_by_sentiment
-        return keyword_by_sentiment
+    def calculate_source_distribution(self):
+        """计算来源分布"""
+        source_counts = self.df["source"].value_counts()
+        self.stats["source_distribution"] = source_counts.head(10).to_dict()
+        return self.stats["source_distribution"]
 
     def analyze_trend(self):
         """分析趋势"""
         distribution = self.stats.get("sentiment_distribution", self.calculate_sentiment_distribution())
+        total = sum(d["count"] for d in distribution.values())
+        if total == 0:
+            return {"overall_sentiment": "neutral", "risk_level": "未知"}
+
         max_sentiment = max(distribution.items(), key=lambda x: x[1]["count"])[0]
-        confidence = distribution[max_sentiment]["percentage"] / 100
-        trend_description = self._generate_trend_description(distribution, max_sentiment)
+        positive_ratio = distribution.get("positive", {}).get("percentage", 0)
+        neutral_ratio = distribution.get("neutral", {}).get("percentage", 0)
+        negative_ratio = distribution.get("negative", {}).get("percentage", 0)
+
+        # 判断风险等级
+        if negative_ratio > 30:
+            risk_level = "高风险"
+        elif negative_ratio > 15:
+            risk_level = "中风险"
+        else:
+            risk_level = "低风险"
+
+        # 生成趋势描述
+        if positive_ratio > 60:
+            trend_description = "市场情绪整体乐观积极，正面评价占主导"
+        elif negative_ratio > 40:
+            trend_description = "市场情绪谨慎偏悲观，负面评价较多，需关注潜在风险"
+        elif positive_ratio > negative_ratio:
+            trend_description = "市场情绪偏正面，但存在一定比例中性观点"
+        elif negative_ratio > positive_ratio:
+            trend_description = "市场情绪偏负面，正面信息相对不足"
+        else:
+            trend_description = "市场情绪以中性为主，信息面相对平稳"
+
         trend = {
             "overall_sentiment": max_sentiment,
-            "confidence": round(confidence, 3),
+            "confidence": round(distribution[max_sentiment]["percentage"] / 100, 3),
             "trend_description": trend_description,
-            "positive_ratio": distribution["positive"]["percentage"],
-            "neutral_ratio": distribution["neutral"]["percentage"],
-            "negative_ratio": distribution["negative"]["percentage"]
+            "positive_ratio": positive_ratio,
+            "neutral_ratio": neutral_ratio,
+            "negative_ratio": negative_ratio,
+            "risk_level": risk_level
         }
         self.stats["trend"] = trend
         return trend
 
-    def _generate_trend_description(self, distribution, dominant):
-        """生成趋势描述"""
-        positive_pct = distribution["positive"]["percentage"]
-        negative_pct = distribution["negative"]["percentage"]
-        if positive_pct > 60:
-            return "市场情绪整体乐观积极，正面评价占主导"
-        elif negative_pct > 40:
-            return "市场情绪谨慎偏悲观，负面评价较多，需关注潜在风险"
-        elif positive_pct > negative_pct:
-            return "市场情绪偏正面，但存在一定比例中性观点"
-        elif negative_pct > positive_pct:
-            return "市场情绪偏负面，正面信息相对不足"
-        return "市场情绪以中性为主，信息面相对平稳"
+    def calculate_key_metrics(self):
+        """计算关键指标"""
+        key_metrics = {
+            "total_news": len(self.df),
+            "unique_sources": self.df["source"].nunique() if "source" in self.df.columns else 0,
+        }
+        self.stats["key_metrics"] = key_metrics
+        return key_metrics
 
     def get_all_stats(self):
         """获取所有统计"""
         self.calculate_sentiment_distribution()
-        self.calculate_category_sentiment()
-        self.extract_top_keywords()
-        self.calculate_keyword_by_sentiment()
+        self.calculate_topic_sentiment()
+        self.calculate_source_distribution()
         self.analyze_trend()
+        self.calculate_key_metrics()
         return self.stats
 
 
 def main():
+    import pandas as pd
     data = {
         "sentiment": ["positive"] * 15 + ["neutral"] * 25 + ["negative"] * 10,
-        "keywords": [["产品", "质量", "服务"]] * 50,
-        "category": ["电商"] * 30 + ["金融"] * 20
+        "topic": ["市场趋势"] * 20 + ["技术创新"] * 15 + ["其他"] * 15,
+        "source": ["新浪财经"] * 30 + ["新浪证券"] * 20
     }
     df = pd.DataFrame(data)
     aggregator = DataAggregator()
     aggregator.load_data(df)
-    print(aggregator.generate_summary_report())
+    stats = aggregator.get_all_stats()
+    print(stats)
 
 if __name__ == "__main__":
     main()

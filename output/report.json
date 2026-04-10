@@ -1,98 +1,113 @@
 {
   "report_info": {
-    "title": "AI舆情分析报告 - 热搜话题",
-    "topic": "热搜话题",
-    "generated_at": "2026-04-09 23:43:25",
-    "generator": "AI Data Analyst Agent"
+    "title": "新浪新闻舆情分析报告 - AI",
+    "topic": "AI",
+    "generated_at": "2026-04-10 21:48:23",
+    "generator": "Sina News Opinion Analysis Agent"
   },
   "summary": {
-    "topic": "热搜话题",
+    "topic": "AI",
     "overall_sentiment": "中性",
-    "confidence": "100.0%",
-    "positive_ratio": "0.0%",
-    "neutral_ratio": "100.0%",
-    "negative_ratio": "0.0%",
-    "trend_description": "市场情绪以中性为主，信息面相对平稳",
-    "top_keywords": [
-      "政策影响",
-      "竞争格局",
-      "公司业绩",
-      "研发投入",
-      "投资价值"
-    ]
+    "risk_level": "低风险",
+    "trend_description": "市场情绪偏正面，但存在一定比例中性观点",
+    "positive_ratio": 6.0,
+    "neutral_ratio": 90.0,
+    "negative_ratio": 4.0
   },
   "sentiment_analysis": {
     "positive": {
-      "count": 0,
-      "percentage": 0.0
+      "count": 3,
+      "percentage": 6.0
     },
     "neutral": {
-      "count": 1,
-      "percentage": 100.0
+      "count": 45,
+      "percentage": 90.0
     },
     "negative": {
-      "count": 0,
-      "percentage": 0.0
+      "count": 2,
+      "percentage": 4.0
     }
   },
-  "category_analysis": {
-    "综合": {
+  "topic_analysis": {
+    "企业动态": {
       "positive": {
-        "count": 0,
-        "percentage": 0.0
+        "count": 2
       },
       "neutral": {
-        "count": 1,
-        "percentage": 100.0
+        "count": 13
       },
       "negative": {
-        "count": 0,
-        "percentage": 0.0
+        "count": 0
+      },
+      "total": 15
+    },
+    "投资融资": {
+      "positive": {
+        "count": 0
+      },
+      "neutral": {
+        "count": 4
+      },
+      "negative": {
+        "count": 0
+      },
+      "total": 4
+    },
+    "市场趋势": {
+      "positive": {
+        "count": 1
+      },
+      "neutral": {
+        "count": 9
+      },
+      "negative": {
+        "count": 0
+      },
+      "total": 10
+    },
+    "其他": {
+      "positive": {
+        "count": 0
+      },
+      "neutral": {
+        "count": 19
+      },
+      "negative": {
+        "count": 1
+      },
+      "total": 20
+    },
+    "技术创新": {
+      "positive": {
+        "count": 0
+      },
+      "neutral": {
+        "count": 0
+      },
+      "negative": {
+        "count": 1
       },
       "total": 1
     }
   },
-  "keywords_analysis": {
-    "top_keywords": [
-      {
-        "keyword": "政策影响",
-        "count": 1
-      },
-      {
-        "keyword": "竞争格局",
-        "count": 1
-      },
-      {
-        "keyword": "公司业绩",
-        "count": 1
-      },
-      {
-        "keyword": "研发投入",
-        "count": 1
-      },
-      {
-        "keyword": "投资价值",
-        "count": 1
-      }
-    ],
-    "by_sentiment": {
-      "positive": {},
-      "neutral": {
-        "政策影响": 1,
-        "竞争格局": 1,
-        "公司业绩": 1,
-        "研发投入": 1,
-        "投资价值": 1
-      },
-      "negative": {}
-    }
+  "source_distribution": {
+    "环球市场播报": 43,
+    "市场资讯": 4,
+    "新浪科技": 1,
+    "中国新闻网": 1,
+    "新浪财经": 1
   },
   "trend_analysis": {
     "overall_sentiment": "neutral",
-    "confidence": 1.0,
-    "trend_description": "市场情绪以中性为主，信息面相对平稳",
-    "positive_ratio": 0.0,
-    "neutral_ratio": 100.0,
-    "negative_ratio": 0.0
+    "confidence": 0.9,
+    "trend_description": "市场情绪偏正面，但存在一定比例中性观点",
+    "positive_ratio": 6.0,
+    "neutral_ratio": 90.0,
+    "negative_ratio": 4.0,
+    "risk_level": "低风险"
+  },
+  "key_metrics": {
+    "total_news": 50,
+    "unique_sources": 5
   }
 }

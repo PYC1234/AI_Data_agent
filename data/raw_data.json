@@ -1,461 +1,552 @@
 [
   {
     "id": 1,
-    "text": "武汉有轨电车与电动车相撞",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "英特尔与谷歌合作打造AI基础设施 双方合作瞄准下一代云和AI计算系统",
+    "content": " 英特尔已与Alphabet旗下的谷歌展开为期数年的合作，共同开发下一代AI和云基础设施。此举正值AI工作负载算力竞赛日益激烈之际。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:47",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5122778.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 2,
-    "text": "将门独后",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "英特尔与谷歌合作暗示AI下一场真正较量 焦点转向支撑下一代工作负载的基础设施",
+    "content": "英特尔与谷歌正在AI领域中大多数人看不到、但实际上至关重要的一环上加强合作：支撑AI运行的基础设施。 双方刚刚签署了一项多年期协议...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:44",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0207870.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 3,
-    "text": "13条举措加快建设分级诊疗体系",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "苹果将关闭首家组建工会的美国门店",
+    "content": "苹果表示将关闭其位于马里兰州陶森市的门店。这是美国第一家员工投票加入工会的企业，劳工组织已对此表示反对。 该公司表示，由于陶森镇中心商场情况日益恶化...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:43",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5120271.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 4,
-    "text": "大疆Pocket4",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "欧洲国防股因乌俄和谈进展报道而下跌",
+    "content": "欧洲股市周五午后走高，投资者正在权衡美伊之间脆弱的停火协议以及乌克兰和平谈判取得成功的可能性。 伦敦时间下午1：45（美国东部时间上午8：45）左右...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:40",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw8250546.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 5,
-    "text": "迪丽热巴待播剧",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "开盘：美股周五小幅高开 市场关注脆弱的伊朗停火协议",
+    "content": "北京时间4月10日晚，美股周五小幅高开。主要股指本周均有望实现稳健的周度涨幅，交易员们正密切关注美伊之间脆弱的两周停火协议。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:30",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5024233.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 6,
-    "text": "测sbti要笑晕了",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "补税3亿多致上市首亏，“卤味一哥”五年造假“白忙活”？",
+    "content": "来源：雷达Finance 雷达财经出品 文|彭程 编|孟帅 一笔高达3.42亿元的补缴税款加滞纳金，直接让有着“万店之王”称号的绝味食品，跌入上市以来首次年度亏损的泥沼之中。",
+    "source": "市场资讯",
+    "time": "2026-04-10 21:27",
+    "url": "https://finance.sina.com.cn/stock/s/2026-04-10/doc-inhtznzw8248866.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 7,
-    "text": "CORTIS中国区首代馥蕾诗",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "昔日盟友“翻脸”，雷军动了方洪波的“蛋糕”？",
+    "content": "来源：雷达Finance 雷达财经出品 文|丁禹 编|孟帅 “两个骗子在一起，那就是小偷集团”，十多年前被格力“铁娘子”董明珠怒斥的小米和美的这对盟友...",
+    "source": "市场资讯",
+    "time": "2026-04-10 21:27",
+    "url": "https://finance.sina.com.cn/stock/s/2026-04-10/doc-inhtznzt5114482.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 8,
-    "text": "被送错医院死亡家属曾下跪求转院",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "受中东能源冲击影响，美国3月份通胀率升至3.3%",
+    "content": "受伊朗战争影响波及全球最大经济体，汽油价格飙升，推动美国3月通胀率升至3.3%，创下自2024年5月以来的最高水平。 周五公布的消费者价格指数同比涨幅高于2月的2.4%...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:24",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5109418.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 9,
-    "text": "伊朗谈判条件今非昔比",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "美的旗下万东医疗发布7大新品，落地初代MR智能体",
+    "content": "新浪科技讯 4月10日晚间消息，在2026年春季中国国际医疗器械博览会（CMEF）上，美的集团旗下万东医疗发布三部委高端医疗设备暨无液氦行业标准...",
+    "source": "新浪科技",
+    "time": "2026-04-10 21:22",
+    "url": "https://finance.sina.com.cn/tech/it/2026-04-10/doc-inhtznzw8244732.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 10,
-    "text": "以色列总理对美国提要求",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "特朗普要求重新开放霍尔木兹海峡，美国油价跌破100美元",
+    "content": " 周五，由于霍尔木兹海峡周围的持续紧张局势，油价从高位回落。尽管美伊达成了停火协议，这条关键航道基本上仍处于关闭状态。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:20",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5021366.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 11,
-    "text": "陈哲远少上点网吧",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "亚马逊计划投资250亿美元在密西西比州建设数据中心，创造2000个就业岗位",
+    "content": " 亚马逊公司宣布，将把在密西西比州的计划投资总额提升至250亿美元，并预计在该州所有数据中心运营中创造2000个高技能就业岗位。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:18",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0193658.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 12,
-    "text": "IMSB人格",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "汽油价格冲击下，通胀创下2022年以来最大涨幅",
+    "content": "受美国、以色列与伊朗的冲突导致汽油价格飙升至每加仑 4 美元以上影响，3 月通胀出现 2022 年以来最大月度涨幅。 美国劳工部周五公布的数据显示，整体通胀同比上涨 3.3%...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:17",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5020621.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 13,
-    "text": "sbti测试是啥",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "美国邮政总局在警告即将出现现金危机后暂停养老金缴款",
+    "content": "美国邮政总局周四宣布，由于面临即将到来的现金短缺，将从周五开始暂停为员工缴纳雇主养老金。 此举影响到联邦雇员退休系统，而就在几周前，美国邮政总局刚刚警告国会...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:15",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5105570.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 14,
-    "text": "多情者",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "伊朗冲突引发的石油冲击将美国通胀推至近两年最高水平",
+    "content": " 美国劳工统计局周五公布的最新数据显示，战事推动汽油价格上涨，助力美国 3 月通胀率升至 3.3%，创下近两年来最快的同比涨幅。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:14",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0192089.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 15,
-    "text": "瘫痪女孩误买邓紫棋演唱会票平台拒退",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "娱乐",
-    "hot_value": 0,
-    "label": ""
+    "title": "伊朗冲突影响显现，物价上涨推高通胀",
+    "content": "受伊朗冲突引发的能源冲击向经济各领域传导，美国 3 月通胀大幅飙升。 消费者价格指数报告显示，通胀同比升至 3.3%，较 2 月的同比涨幅大幅上升近 1 个百分点。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:07",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5016611.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 16,
-    "text": "陈添祥长文道歉",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "美国股指期货小幅上扬 通胀基本符合预期 投资者等待美伊会谈",
+    "content": " 受战争推动的能源成本飙升首次反映在美国通胀数据中，结果与预期一致，推动股市上涨，市场同时等待本周末美国与伊朗的会谈。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:07",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5100550.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 17,
-    "text": "离异父母均拒接孩子司机当场怒斥",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "美伊战争之能源影响冲击消费者，美国3月通胀率飙升",
+    "content": "受伊朗战争对能源市场的经济冲击影响，消费者价格大幅上涨，3月份通胀率飙升。 美国劳工统计局周五表示，消费者价格指数（衡量汽油...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:04",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw8238257.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 18,
-    "text": "美以或对伊朗采取割草模式",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "伊朗冲突推波助澜，3月通胀大幅飙升",
+    "content": "3 月 CPI 显示年通胀率达3.3%，汽油价格引发 2022 年以来罕见物价上涨4 月 1 日，迈阿密一家美孚加油站内，顾客正在支付汽油费。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 21:01",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5014568.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 19,
-    "text": "刘强东和章泽天新公司叫天强",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "分析师将目标价上调至1250美元，料其成为AI热潮中纯NAND领域的赢家",
+    "content": "AI数据中心对存储容量的消耗持续创下纪录，存储芯片需求毫无放缓迹象。尤其是NAND闪存价格，不断超出预期地上涨。这正是推动闪迪股价创下历史新高的原因。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:59",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5096713.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 20,
-    "text": "三个内娱神奇工作室",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "真主党呼吁黎巴嫩政府不要向以色列做出“无条件让步”",
+    "content": "据Al-Manar电视台报道，真主党秘书长Naim Qasem在一封信中呼吁黎巴嫩政府停止向以色列做出“无条件让步”。 在对抗以色列的战争中，“抵抗将持续下去，直到剩下最后一口气”。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:55",
+    "url": "https://finance.sina.com.cn/world/2026-04-10/doc-inhtznzt5095204.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 21,
-    "text": "贾浅浅仍保持沉默",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "来伊份折价卖股，却迎三连板",
+    "content": "来源：国际金融报 出售股权引入资本大佬后，来伊份股价迎来了三连板。 4月8日至10日，“休闲零食第一股”来伊份（603777）迎来资本市场狂欢，连续三个交易日涨停...",
+    "source": "市场资讯",
+    "time": "2026-04-10 20:53",
+    "url": "https://finance.sina.com.cn/stock/s/2026-04-10/doc-inhtznzt5095971.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 22,
-    "text": "人民日报评吴克群",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "受伊朗冲突导致能源价格飙升影响，美国3月消费者价格上涨3.3%",
+    "content": " 美国劳工统计局周五公布的数据显示，受伊朗战争引发能源成本飙升、美联储进一步远离通胀目标影响，3 月份消费者价格大幅上涨。不过，核心通胀相对温和。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:53",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5093899.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 23,
-    "text": "一条生命换一张7.6万元罚单",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "CoreWeave与Anthropic达成协议，四大AI模型开发商全部入驻",
+    "content": " 云计算服务提供商CoreWeave（CRWV）周五宣布，与人工智能研究公司Anthropic达成一项多年期协议，将为Anthropic旗下Claude系列AI模型的开发和部署提供支持。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:51",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5011677.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 24,
-    "text": "莫氏鸡煲评论区发声明",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "美国3月CPI上涨3.3% 美伊战争导致能源价格飙升是主因",
+    "content": " 根据美国劳工统计局周五发布的报告，受伊朗战争导致能源成本飙升影响，3月份消费者价格大幅上涨，使美联储进一步偏离其通胀目标。然而，核心通胀相对温和。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:47",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0177694.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 25,
-    "text": "金莎孙丞潇领证",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "张雪拍卖机车45秒结束 500万元将用于嫣然",
+    "content": "【#张雪拍卖机车45秒结束#】#张雪拍卖机车有人出价500万# #张雪机车拍卖所得全部捐给李亚鹏# 4月10日20时，张雪拍卖张雪机车夺冠车型复刻版，并附赠“最快圈数”冠军奖杯...",
+    "source": "中国新闻网",
+    "time": "2026-04-10 20:45",
+    "url": "https://finance.sina.com.cn/chanjing/gsnews/2026-04-10/doc-inhtznzy5012296.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 26,
-    "text": "降至300元的降脂针被纳入医保",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "看多锂价的投资者将进入智利铜矿市场",
+    "content": " 智利将打破惯例，于下周举办的年度全球铜业大会首日开设专门讨论锂的专题会议，旨在摆脱数十年来支撑其经济的红色金属（铜），实现经济彻底多元化。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:45",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5089919.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 27,
-    "text": "刘畊宏再晒王俊凯小泡芙合照",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "鲍威尔与贝森特就Anthropic的Mythos AI网络威胁与各大银行进行讨论",
+    "content": " 美联储主席杰罗姆·鲍威尔和财政部长斯科特·贝森特与美国各大银行负责人会面，讨论Anthropic新型Mythos模型带来的网络威胁。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:45",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw8232888.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 28,
-    "text": "阚清子只睡了两个小时",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "台积电获华尔街最高目标价600美元 分析师预计到2028年利润增长两倍",
+    "content": " 根据周四流传的一份研究报告，Aletheia Capital将台积电的目标价从500美元上调至600美元。新的目标价意味着该股可能从当前交易水平上涨约64%。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:43",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0176047.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 29,
-    "text": "男子卖房为母治病打赏女主播22.5万",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "花旗将Palantir的目标价定为260美元，意味着近100%的上涨空间",
+    "content": "Palantir近期走势艰难，随着投资者对人工智能领域的竞争日益感到不安，该股在最近几个交易日持续下滑。即便如此，华尔街的主流观点并未完全改变。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:41",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5008832.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 30,
-    "text": "李佳琦请假拍综艺",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "娱乐",
-    "hot_value": 0,
-    "label": "新"
+    "title": "西方石油在美洲湾Bandit探区获得石油发现",
+    "content": "西方石油公司在美洲湾Bandit探区获得了一项石油发现。 该勘探井位于路易斯安那州海岸以南约125英里的Green Canyon Block 680，钻遇了含油的中新世砂岩。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:36",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5007373.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 31,
-    "text": "钢铁森林 好看",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "沃旭能源：中东能源危机重振欧洲海上风电发展势头",
+    "content": " 丹麦沃旭能源首席执行官周四表示，中东战争为欧洲推动能源独立提供了新的动力，并为海上风电场的发展提供了更有力的支持。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:35",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0170716.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 32,
-    "text": "农民养老金怎么涨",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "美联储戴利表示，油价冲击意味着通胀回落需要更长时间",
+    "content": " 旧金山联邦储备银行行长玛丽・戴利表示，美国经济基本面稳固，劳动力市场趋于平稳，货币政策处于“良好状态”——收紧程度足以对通胀形成下行压力，同时不会损害就业市场。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:34",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0169947.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 33,
-    "text": "赵丽颖楚乔传城墙爆破花絮",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "国际海运承包商Van Oord完成低噪音单桩基础安装",
+    "content": " 国际海运承包商Van Oord首次在商业规模上使用GBM Works的喷射解决方案结合CAPE的振动提升工具，完成了三根单桩基础的安装，这标志着静音海上安装技术的一个里程碑。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:33",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0169333.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 34,
-    "text": "平台将助力瘫痪女孩看邓紫棋演唱会",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "娱乐",
-    "hot_value": 0,
-    "label": "新"
+    "title": "中东生产商为恢复霍尔木兹海峡出口做准备",
+    "content": " 三位知情人士称，中东地区的生产商已要求亚洲炼油厂提交4月和5月的原油装载计划，为霍尔木兹海峡航运的最终恢复做准备。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:31",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw8228473.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 35,
-    "text": "外国人吃完莫氏鸡煲竖大拇指称赞",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "康菲石油评估委内瑞拉石油业务机会",
+    "content": "康菲石油周四表示，将于本周向委内瑞拉派遣一个小型评估团队，以评估该国的石油和天然气业务机会。 这家美国石油生产商于2007年离开这个南美国家...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:30",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5005318.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 36,
-    "text": "伊朗总统说手扣扳机绝不抛弃黎巴嫩",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "壳牌计划2027年启动Loran-Manatee气田天然气生产",
+    "content": "能源生产商壳牌计划于2027年开始从Loran-Manatee海上气田产出天然气。该气田横跨委内瑞拉与特立尼达和多巴哥的海上边界，特立尼达国家天然气公司董事长杰拉尔德·拉姆丁周四...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:27",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5079169.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 37,
-    "text": "公众号批量删除AI写作文章",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "科技",
-    "hot_value": 0,
-    "label": ""
+    "title": "Petra Energy获得马来西亚国家石油公司砂拉越天然气项目工作订单",
+    "content": " 马来西亚Petra Energy公司已获得价值7，500万美元（2.98亿林吉特）的工作订单，为马来西亚砂拉越的一个天然气项目提供服务。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:26",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0165637.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 38,
-    "text": "美议员称外星人已与人类接触",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "卢森堡水下工程企业Subsea7获得巴西国家石油公司超12.5亿美元合同",
+    "content": "卢森堡水下工程企业Subsea7已获得巴西国家石油公司授予的一份超级合同，用于开发巴西近海桑托斯盆地的Sépia 2油田。 该合同是通过 competitive 招标获得的...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:25",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0165169.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 39,
-    "text": "曝iPhone18Pro简化相机按键",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "李强主持召开经济形势专家和企业家座谈会 郭磊等出席并发言",
+    "content": " 据央视新闻联播消息，中共中央政治局常委、国务院总理李强4月10日下午主持召开经济形势专家和企业家座谈会，听取对当前经济形势和下一步经济工作的意见建议。",
+    "source": "新浪财经",
+    "time": "2026-04-10 20:24",
+    "url": "https://finance.sina.com.cn/china/2026-04-10/doc-inhtznzy5003650.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 40,
-    "text": "洋葱飞船音乐节 取消",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "OneSubsea将为Shenandoah油田供应生产增压系统",
+    "content": " 由SLB、Aker Solutions和Subsea7支持的合资企业OneSubsea已获得Beacon Offshore Energy的合同，为其在美洲湾的Shenandoah油田供应海底增压系统。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:23",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5003450.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 41,
-    "text": "奔跑吧ins关注tws",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "巴西国家石油公司回购两个海上油田的股份",
+    "content": " 巴西国家石油公司已与马来西亚国家石油公司巴西子公司签署协议，收购其在巴西海上Tartaruga Verde和Espadarte Module III油田剩余的50% 权益。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:22",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw8225872.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 42,
-    "text": "小米YU7入门级版本",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "科技",
-    "hot_value": 0,
-    "label": ""
+    "title": "英国首相斯塔默与特朗普商讨霍尔木兹海峡的军事方案",
+    "content": " 英国首相基尔・斯塔默周五表示，他前一天与美国总统唐纳德・特朗普通话时，讨论了霍尔木兹海峡的军事能力及船只通行的后勤保障问题。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:21",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5002748.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 43,
-    "text": "金莎劝孟佳姐弟恋",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "盘前：纳指期货涨0.1% 3月CPI公布在即",
+    "content": "周五全球股市延续反弹势头，欧洲股市早盘上涨，亚洲股市则录得逾三年来最佳单周表现。投资者正密切关注美伊会谈，以判断当前脆弱的停火局面能否维持。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:20",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy5004689.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 44,
-    "text": "陈飞宇直播",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "奥地利油气企业OMV集团提名英国石油高管艾玛·德莱尼为下一任CEO",
+    "content": "奥地利石油天然气集团OMV已提名艾玛·德莱尼为新任首席执行官，监事会将在下次会议上决定此项任命。 德莱尼被提议自2026年9月1日起接替阿尔弗雷德·斯特恩...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:19",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw8224891.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 45,
-    "text": "丁俊晖发长文回信球迷",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "克里姆林宫表示，普京特使访美并不意味着乌克兰问题谈判已重启",
+    "content": "克里姆林宫周五表示，俄罗斯总统普京的特别投资特使访问美国，并不意味着乌克兰和平协议相关谈判已重启。 知情人士称，普京特使基里尔・德米特里耶夫正在美国...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:13",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5073831.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 46,
-    "text": "少女就该少女演",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "航空货运价格高企、海运拥堵持续，货主开始考虑非常规运输路线",
+    "content": " 一边是航空燃油价格居高不下，一边是中东关键水道拥堵不畅，部分货主已开始在非常规地区寻找运输路线；而近期伊朗与美国达成的停火协议，预计难以快速缓解当前困境。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:06",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0157067.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 47,
-    "text": "乘风2026",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "美国贸易法院审议特朗普全球10%关税的合法性",
+    "content": "美国一家贸易法院将于周五审理特朗普政府征收的10%全球进口关税是否合法。多个州及小企业称，此举规避了美国最高法院的一项裁决，该裁决已判定特朗普此前的大部分关税政策...",
+    "source": "环球市场播报",
+    "time": "2026-04-10 20:02",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzw0155016.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 48,
-    "text": "大姐偶遇野生大熊猫激动挽留",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "北交所“功率半导体部件第一股”来了！上市首日大涨120%！",
+    "content": "来源：北证资讯 4月10日，江阴市赛英电子股份有限公司（股票简称：赛英电子；股票代码：920181）在北京证券交易所正式挂牌上市，成为北交所“功率半导体部件第一股”。",
+    "source": "市场资讯",
+    "time": "2026-04-10 19:57",
+    "url": "https://finance.sina.com.cn/stock/s/2026-04-10/doc-inhtznzy4998494.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 49,
-    "text": "陈哲远玩陈飞宇我的最爱梗",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": ""
+    "title": "受中东停火协议提振，全球股票基金资金流入量大幅攀升",
+    "content": " 截至4月8日的一周内，随着中东为期两周的停火协议提升了市场对霍尔木兹海峡恢复航运的预期，全球股票基金资金流入量近乎翻倍。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 19:56",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzt5065739.shtml",
+    "keywords": [
+      "AI"
+    ]
   },
   {
     "id": 50,
-    "text": "张元英看BTS演唱会",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "娱乐",
-    "hot_value": 0,
-    "label": ""
-  },
-  {
-    "id": 51,
-    "text": "王昶不经意间亮出婚戒",
-    "source": "微博热搜",
-    "time": "2026-04-10 00:17:30",
-    "category": "综合",
-    "hot_value": 0,
-    "label": "新"
+    "title": "声誉受损、供应链难题与本土投资 中东科技行业何去何从？",
+    "content": "核心要点美国与伊朗周三达成为期两周的停火协议，市场寄望冲突能迅速解决。尽管如此，分析师表示中东作为安全投资枢纽的声誉已遭受损害。",
+    "source": "环球市场播报",
+    "time": "2026-04-10 19:50",
+    "url": "https://finance.sina.com.cn/stock/usstock/c/2026-04-10/doc-inhtznzy4992164.shtml",
+    "keywords": [
+      "AI"
+    ]
   }
 ]

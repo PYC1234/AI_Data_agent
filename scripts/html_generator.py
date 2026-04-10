@@ -5,6 +5,9 @@ HTML报告生成模块 - 生成可直接打开的HTML舆情分析报告
 import os
 import webbrowser
 from datetime import datetime
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import OUTPUT_DIR
 
 
@@ -15,6 +18,7 @@ class HTMLReportGenerator:
         self.output_dir = output_dir or OUTPUT_DIR
         os.makedirs(self.output_dir, exist_ok=True)
         self.topic = "舆情分析"
+        self.stats = {}
 
     def set_topic(self, topic):
         """设置分析主题"""
@@ -26,391 +30,228 @@ class HTMLReportGenerator:
         self.stats = stats
         return self
 
-    def _generate_category_html(self, category_sentiment):
-        """生成分类统计HTML"""
-        items = []
-        for cat, sent in list(category_sentiment.items())[:4]:
-            total = sent.get("total", 0)
-            positive_pct = sent.get("positive", {}).get("percentage", 0)
-            positive_count = sent.get("positive", {}).get("count", 0)
-            items.append(f'''
-                <div class="category-item">
-                    <h4>{cat}</h4>
-                    <div>共{total}条 | 正面{positive_count}条</div>
-                    <div style="color: #4CAF50; margin-top:5px;">正面占比 {positive_pct:.0f}%</div>
-                </div>
-            ''')
-        return "".join(items)
-
-    def _generate_keyword_html(self, top_keywords):
-        """生成关键词HTML"""
-        items = []
-        for kw in top_keywords:
-            items.append(f'<span class="keyword">{kw["keyword"]}<span class="count">({kw["count"]})</span></span>')
-        return "".join(items)
-
-    def _generate_risk_html(self, keyword_by_sentiment):
-        """生成风险提示HTML"""
-        negative_kws = keyword_by_sentiment.get("negative", {})
-        if negative_kws:
-            items = []
-            for k, v in list(negative_kws.items())[:3]:
-                items.append(f'<li>高频负面关联词: {k} (出现{v}次)</li>')
-            return "".join(items)
-        return '<li>当前舆情风险整体可控</li>'
-
-    def _generate_suggestion_html(self, top_keywords):
-        """生成建议HTML"""
-        items = []
-        for kw in top_keywords[:3]:
-            items.append(f'<li>重点关注: {kw["keyword"]}</li>')
-        return "".join(items)
-
     def generate_html_report(self, filename="report.html"):
-        """
-        生成HTML报告
-
-        Args:
-            filename: 文件名
-
-        Returns:
-            str: HTML文件路径
-        """
-        filepath = os.path.join(self.output_dir, filename)
-
+        """生成HTML报告"""
         sentiment_zh = {"positive": "正面", "neutral": "中性", "negative": "负面"}
-        trend = self.stats.get("trend", {})
-        distribution = self.stats.get("sentiment_distribution", {})
-        top_keywords = self.stats.get("top_keywords", [])[:10]
-        category_sentiment = self.stats.get("category_sentiment", {})
-        keyword_by_sentiment = self.stats.get("keyword_by_sentiment", {})
+        trend = self.stats.get('trend', {})
+        sentiment_dist = self.stats.get('sentiment_distribution', {})
+        topic_sentiment = self.stats.get('topic_sentiment', {})
+        source_dist = self.stats.get('source_distribution', {})
+        key_metrics = self.stats.get('key_metrics', {})
+        key_words = self.stats.get('top_keywords', [])
 
-        dominant = sentiment_zh.get(trend.get("overall_sentiment", "neutral"), "中性")
-        positive_pct = trend.get("positive_ratio", 0)
-        neutral_pct = trend.get("neutral_ratio", 0)
-        negative_pct = trend.get("negative_ratio", 0)
+        # 情绪数据
+        pos_count = sentiment_dist.get('positive', {}).get('count', 0)
+        neu_count = sentiment_dist.get('neutral', {}).get('count', 0)
+        neg_count = sentiment_dist.get('negative', {}).get('count', 0)
+        pos_pct = sentiment_dist.get('positive', {}).get('percentage', 0)
+        neu_pct = sentiment_dist.get('neutral', {}).get('percentage', 0)
+        neg_pct = sentiment_dist.get('negative', {}).get('percentage', 0)
 
-        # 风险等级
-        if negative_pct < 20:
-            risk_level = "低风险"
-            risk_color = "#4CAF50"
-        elif negative_pct < 40:
-            risk_level = "中风险"
-            risk_color = "#FF9800"
-        else:
-            risk_level = "高风险"
-            risk_color = "#F44336"
+        # 来源分布
+        source_html = ""
+        for src, cnt in list(source_dist.items())[:5]:
+            source_html += f'<li class="list-group-item">{src} <span class="badge">{cnt}</span></li>'
 
-        html_content = f"""<!DOCTYPE html>
+        # 话题分布
+        topic_html = ""
+        for topic, data in list(topic_sentiment.items())[:6]:
+            total = data.get('total', 0)
+            pos = data.get('positive', {}).get('count', 0)
+            neg = data.get('negative', {}).get('count', 0)
+            topic_html += f'''
+            <div class="topic-item">
+                <h4>{topic} <small>({total}条)</small></h4>
+                <div class="progress">
+                    <div class="progress-bar progress-bar-success" style="width:{pos/total*100 if total else 0}%">{pos}</div>
+                    <div class="progress-bar progress-bar-danger" style="width:{neg/total*100 if total else 0}%">{neg}</div>
+                </div>
+            </div>'''
+
+        # 关键词
+        keywords_html = ""
+        for kw in key_words[:10]:
+            kw_name = kw.get('keyword', kw) if isinstance(kw, dict) else str(kw)
+            keywords_html += f'<span class="keyword-tag">{kw_name}</span>'
+
+        html_content = f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>舆情分析报告 - {self.topic}</title>
+    <title>新浪新闻舆情分析报告 - {self.topic}</title>
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-        body {{
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }}
-        .container {{ max-width: 1200px; margin: 0 auto; }}
-        .header {{
-            background: white;
-            border-radius: 16px;
-            padding: 40px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            text-align: center;
-        }}
-        .header h1 {{
-            font-size: 2.5em;
-            color: #1a1a2e;
-            margin-bottom: 10px;
-        }}
-        .header .subtitle {{
-            color: #666;
-            font-size: 1.1em;
-        }}
-        .topic-badge {{
-            display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-size: 1.2em;
-            margin-top: 20px;
-        }}
-        .cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }}
-        .card {{
-            background: white;
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-        }}
-        .card h2 {{
-            font-size: 1.3em;
-            color: #1a1a2e;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #f0f0f0;
-        }}
-        .sentiment-bar {{ display: flex; height: 40px; border-radius: 20px; overflow: hidden; margin: 20px 0; }}
-        .sentiment-bar .positive {{ background: #4CAF50; transition: width 0.5s; }}
-        .sentiment-bar .neutral {{ background: #FFC107; transition: width 0.5s; }}
-        .sentiment-bar .negative {{ background: #F44336; transition: width 0.5s; }}
-        .sentiment-legend {{ display: flex; justify-content: space-around; margin-top: 15px; }}
-        .sentiment-legend .item {{ text-align: center; }}
-        .sentiment-legend .value {{ font-size: 1.5em; font-weight: bold; }}
-        .sentiment-legend .label {{ color: #666; font-size: 0.9em; }}
-        .positive .value {{ color: #4CAF50; }}
-        .neutral .value {{ color: #FFC107; }}
-        .negative .value {{ color: #F44336; }}
-        .risk-badge {{
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 8px;
-            color: white;
-            font-weight: bold;
-            font-size: 1.1em;
-            background: {risk_color};
-        }}
-        .keyword-cloud {{ display: flex; flex-wrap: wrap; gap: 10px; }}
-        .keyword {{
-            background: #f5f5f5;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.95em;
-            color: #333;
-        }}
-        .keyword .count {{
-            color: #667eea;
-            font-weight: bold;
-            margin-left: 5px;
-        }}
-        .trend-text {{
-            font-size: 1.1em;
-            line-height: 1.8;
-            color: #333;
-        }}
+        body {{ font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }}
+        .container {{ max-width: 1000px; margin: 0 auto; padding: 20px; }}
+        .header {{ background: linear-gradient(135deg, #1a73e8, #0d47a1); color: white; padding: 40px; border-radius: 12px; text-align: center; margin-bottom: 30px; }}
+        .header h1 {{ font-size: 28px; margin-bottom: 10px; }}
+        .header p {{ opacity: 0.9; font-size: 14px; }}
+        .card {{ background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }}
+        .card h2 {{ color: #1a73e8; font-size: 18px; margin-bottom: 20px; border-left: 4px solid #1a73e8; padding-left: 12px; }}
+        .sentiment-cards {{ display: flex; gap: 15px; margin-bottom: 20px; }}
+        .sentiment-card {{ flex: 1; padding: 20px; border-radius: 10px; text-align: center; }}
+        .sentiment-card.positive {{ background: linear-gradient(135deg, #4CAF50, #2E7D32); color: white; }}
+        .sentiment-card.neutral {{ background: linear-gradient(135deg, #FFC107, #FF8F00); color: white; }}
+        .sentiment-card.negative {{ background: linear-gradient(135deg, #F44336, #C62828); color: white; }}
+        .sentiment-card .number {{ font-size: 36px; font-weight: bold; }}
+        .sentiment-card .label {{ font-size: 14px; opacity: 0.9; }}
+        .sentiment-card .percent {{ font-size: 18px; margin-top: 5px; }}
+        .summary-row {{ display: flex; gap: 20px; margin-bottom: 20px; }}
+        .summary-item {{ flex: 1; background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; }}
+        .summary-item .value {{ font-size: 24px; font-weight: bold; color: #1a73e8; }}
+        .summary-item .label {{ font-size: 12px; color: #666; }}
+        .chart-container {{ text-align: center; margin: 20px 0; }}
+        .chart-container img {{ max-width: 100%; border-radius: 8px; }}
+        .topic-item {{ margin-bottom: 15px; }}
+        .topic-item h4 {{ margin-bottom: 8px; color: #333; }}
+        .topic-item small {{ color: #666; }}
+        .progress {{ height: 24px; background: #e9ecef; border-radius: 12px; overflow: hidden; display: flex; }}
+        .progress-bar {{ height: 100%; line-height: 24px; font-size: 12px; color: white; text-align: center; }}
+        .progress-bar-success {{ background: #4CAF50; }}
+        .progress-bar-danger {{ background: #F44336; }}
+        .keyword-tag {{ display: inline-block; background: #e3f2fd; color: #1565C0; padding: 6px 14px; border-radius: 20px; margin: 4px; font-size: 13px; }}
+        .risk-alert {{ background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 15px; margin-bottom: 15px; }}
+        .risk-alert.danger {{ background: #f8d7da; border-color: #f5c2c7; }}
+        .risk-alert.safe {{ background: #d1e7dd; border-color: #badbcc; }}
         .suggestion-list {{ list-style: none; }}
-        .suggestion-list li {{
-            padding: 12px 0;
-            border-bottom: 1px solid #f0f0f0;
-            line-height: 1.6;
-        }}
+        .suggestion-list li {{ padding: 10px 0; border-bottom: 1px solid #eee; }}
         .suggestion-list li:last-child {{ border-bottom: none; }}
-        .suggestion-list li::before {{
-            content: "✓ ";
-            color: #4CAF50;
-            font-weight: bold;
-        }}
-        .risk-list li::before {{
-            content: "⚠ ";
-            color: #FF9800;
-        }}
-        .footer {{
-            text-align: center;
-            color: white;
-            margin-top: 24px;
-            padding: 20px;
-            font-size: 0.9em;
-        }}
-        .chart-placeholder {{
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            border-radius: 12px;
-            padding: 40px;
-            text-align: center;
-            color: #666;
-        }}
-        .pie-chart {{
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: conic-gradient(
-                #4CAF50 0deg {positive_pct * 3.6}deg,
-                #FFC107 {positive_pct * 3.6}deg {(positive_pct + neutral_pct) * 3.6}deg,
-                #F44336 {(positive_pct + neutral_pct) * 3.6}deg 360deg
-            );
-            margin: 20px auto;
-            position: relative;
-        }}
-        .pie-center {{
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100px;
-            height: 100px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.2em;
-            color: #333;
-        }}
-        .category-grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }}
-        .category-item {{
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 10px;
-        }}
-        .category-item h4 {{ color: #667eea; margin-bottom: 8px; }}
-        .category-item .bar {{
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-top: 8px;
-        }}
-        .category-item .bar-fill {{
-            height: 100%;
-            border-radius: 4px;
-        }}
+        .suggestion-list li::before {{ content: "✓"; color: #4CAF50; font-weight: bold; margin-right: 10px; }}
+        .footer {{ text-align: center; padding: 20px; color: #999; font-size: 12px; }}
+        .list-group-item {{ padding: 12px 15px; border-bottom: 1px solid #eee; }}
+        .list-group-item:last-child {{ border-bottom: none; }}
+        .badge {{ background: #1a73e8; color: white; padding: 3px 10px; border-radius: 12px; font-size: 12px; float: right; }}
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>📊 舆情分析报告</h1>
-            <p class="subtitle">生成时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
-            <div class="topic-badge">#{self.topic}#</div>
+            <h1>新浪新闻舆情分析报告</h1>
+            <p>分析主题：{self.topic} | 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}</p>
         </div>
 
-        <div class="cards">
-            <div class="card">
-                <h2>🎯 核心结论</h2>
-                <div style="text-align: center; margin: 20px 0;">
-                    <div style="font-size: 3em; font-weight: bold; color: #667eea;">{dominant}</div>
-                    <div style="color: #666; margin-top: 10px;">整体情绪偏向</div>
+        <div class="card">
+            <h2>📊 情绪概览</h2>
+            <div class="sentiment-cards">
+                <div class="sentiment-card positive">
+                    <div class="number">{pos_count}</div>
+                    <div class="label">正面新闻</div>
+                    <div class="percent">{pos_pct:.1f}%</div>
                 </div>
-                <div style="text-align: center;">
-                    <span class="risk-badge">{risk_level}</span>
+                <div class="sentiment-card neutral">
+                    <div class="number">{neu_count}</div>
+                    <div class="label">中性新闻</div>
+                    <div class="percent">{neu_pct:.1f}%</div>
                 </div>
-                <div style="margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 10px;">
-                    <p class="trend-text">{trend.get('trend_description', '暂无趋势描述')}</p>
+                <div class="sentiment-card negative">
+                    <div class="number">{neg_count}</div>
+                    <div class="label">负面新闻</div>
+                    <div class="percent">{neg_pct:.1f}%</div>
                 </div>
             </div>
+            <div class="summary-row">
+                <div class="summary-item">
+                    <div class="value">{sentiment_zh.get(trend.get('overall_sentiment', 'neutral'), '中性')}</div>
+                    <div class="label">整体情绪</div>
+                </div>
+                <div class="summary-item">
+                    <div class="value">{trend.get('risk_level', '未知')}</div>
+                    <div class="label">风险等级</div>
+                </div>
+                <div class="summary-item">
+                    <div class="value">{key_metrics.get('total_news', 0)}</div>
+                    <div class="label">新闻总数</div>
+                </div>
+                <div class="summary-item">
+                    <div class="value">{key_metrics.get('unique_sources', 0)}</div>
+                    <div class="label">来源数量</div>
+                </div>
+            </div>
+        </div>
 
-            <div class="card">
-                <h2>📈 情绪分布</h2>
-                <div class="pie-chart">
-                    <div class="pie-center">{int(positive_pct + neutral_pct + negative_pct)}%</div>
-                </div>
-                <div class="sentiment-legend">
-                    <div class="item positive">
-                        <div class="value">{positive_pct:.1f}%</div>
-                        <div class="label">正面</div>
-                    </div>
-                    <div class="item neutral">
-                        <div class="value">{neutral_pct:.1f}%</div>
-                        <div class="label">中性</div>
-                    </div>
-                    <div class="item negative">
-                        <div class="value">{negative_pct:.1f}%</div>
-                        <div class="label">负面</div>
-                    </div>
-                </div>
-                <div class="sentiment-bar" style="margin-top: 20px;">
-                    <div class="positive" style="width: {positive_pct}%;"></div>
-                    <div class="neutral" style="width: {neutral_pct}%;"></div>
-                    <div class="negative" style="width: {negative_pct}%;"></div>
-                </div>
+        <div class="card">
+            <h2>📈 情绪分布图</h2>
+            <div class="chart-container">
+                <img src="chart.png" alt="情绪分布图">
             </div>
+        </div>
 
-            <div class="card">
-                <h2>🔑 高频关键词</h2>
-                <div class="keyword-cloud">
-                    {self._generate_keyword_html(top_keywords)}
-                </div>
-            </div>
+        <div class="card">
+            <h2>📰 新闻来源分布</h2>
+            <ul class="list-group-item">
+                {source_html}
+            </ul>
+        </div>
 
-            <div class="card">
-                <h2>📋 风险提示</h2>
-                <ul class="suggestion-list risk-list">
-                    {self._generate_risk_html(keyword_by_sentiment)}
-                </ul>
-            </div>
+        <div class="card">
+            <h2>💬 话题分析</h2>
+            {topic_html}
+        </div>
 
-            <div class="card">
-                <h2>💡 建议措施</h2>
-                <ul class="suggestion-list">
-                    {self._generate_suggestion_html(top_keywords)}
-                </ul>
+        <div class="card">
+            <h2>🔑 高频关键词</h2>
+            <div style="margin-top: 15px;">
+                {keywords_html}
             </div>
+        </div>
 
-            <div class="card">
-                <h2>📊 分类统计</h2>
-                <div class="category-grid">
-                    {self._generate_category_html(category_sentiment)}
-                </div>
+        <div class="card">
+            <h2>⚠️ 风险与机会</h2>
+            <div class="risk-alert {'danger' if trend.get('negative_ratio', 0) > 20 else 'safe'}">
+                <strong>风险提示：</strong>
+                {'负面新闻占比较高，需关注相关风险因素' if trend.get('negative_ratio', 0) > 20 else '当前负面情绪占比处于可控范围'}
             </div>
+            <div class="risk-alert safe">
+                <strong>潜在机会：</strong>
+                {'正面情绪占比高，市场信心充足' if trend.get('positive_ratio', 0) > 30 else '建议关注结构性机会，精选优质标的'}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💡 结论与建议</h2>
+            <div style="margin-bottom: 15px;">
+                <strong>总结：</strong>关于「{self.topic}」的新闻舆情整体{sentiment_zh.get(trend.get('overall_sentiment', 'neutral'), '中性')}，
+                {trend.get('trend_description', '市场情绪平稳')}
+            </div>
+            <ul class="suggestion-list">
+                <li>持续关注政策动态和市场变化</li>
+                <li>关注行业头部企业的战略动向</li>
+                <li>注意风险防控，理性判断</li>
+                <li>把握行业趋势和投资节奏</li>
+            </ul>
         </div>
 
         <div class="footer">
-            <p>本报告由 AI Data Analyst Agent 自动生成 | 数据仅供参考</p>
-            <p>分析时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
+            本报告由AI自动生成，数据仅供参考 | 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
         </div>
     </div>
 </body>
-</html>"""
+</html>'''
 
-        with open(filepath, "w", encoding="utf-8") as f:
+        filepath = os.path.join(self.output_dir, filename)
+        with open(filepath, 'w', encoding='utf-8') as f:
             f.write(html_content)
 
-        print(f"[HTML Report] 已生成HTML报告: {filepath}")
+        print(f"[HTML Report] HTML报告已生成: {filepath}")
         return filepath
 
-    def open_in_browser(self, filepath=None):
-        """
-        在浏览器中打开HTML报告
-
-        Args:
-            filepath: 文件路径
-        """
-        if filepath is None:
-            filepath = os.path.join(self.output_dir, "report.html")
-
-        # 使用绝对路径
+    def open_in_browser(self, filepath):
+        """在浏览器中打开"""
         abs_path = os.path.abspath(filepath)
-        url = f"file://{abs_path}"
-
-        print(f"[HTML Report] 正在打开浏览器...")
-        webbrowser.open(url)
-
-        return url
-
-
-def generate_and_open_report(topic, stats):
-    """
-    生成报告并在浏览器中打开
-
-    Args:
-        topic: 分析主题
-        stats: 统计数据
-    """
-    generator = HTMLReportGenerator()
-    generator.set_topic(topic)
-    generator.set_stats(stats)
-    filepath = generator.generate_html_report()
-    generator.open_in_browser(filepath)
-    return filepath
+        webbrowser.open(f'file:///{abs_path.replace(os.sep, "/")}')
+        return abs_path
 
 
 def main():
-    """测试"""
     from aggregator import DataAggregator
     import pandas as pd
 
     # 模拟数据
     data = {
-        "text_clean": ["测试文本" + str(i) for i in range(50)],
-        "sentiment": ["positive"] * 20 + ["neutral"] * 22 + ["negative"] * 8,
-        "keywords": [["产品", "质量", "服务", "价格", "体验"] for _ in range(50)],
-        "category": ["电商"] * 20 + ["金融"] * 20 + ["互联网"] * 10
+        "sentiment": ["positive"] * 18 + ["neutral"] * 27 + ["negative"] * 15,
+        "topic": ["市场趋势"] * 20 + ["技术创新"] * 15 + ["其他"] * 25,
+        "source": ["新浪财经"] * 30 + ["新浪证券"] * 20 + ["市场资讯"] * 10
     }
     df = pd.DataFrame(data)
 
@@ -418,7 +259,11 @@ def main():
     aggregator.load_data(df)
     stats = aggregator.get_all_stats()
 
-    generate_and_open_report("茅台", stats)
+    generator = HTMLReportGenerator()
+    generator.set_topic("AI")
+    generator.set_stats(stats)
+    path = generator.generate_html_report()
+    generator.open_in_browser(path)
 
 
 if __name__ == "__main__":

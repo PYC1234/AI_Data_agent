@@ -39,9 +39,10 @@ class AIAnalyzer:
         """Mock分析"""
         time.sleep(MOCK_DELAY)
 
-        positive_keywords = ["好", "优", "棒", "赞", "喜欢", "满意", "推荐", "值得", "高", "涨", "增长", "利好", "强", "优秀", "超", "强劲"]
-        negative_keywords = ["差", "坏", "烂", "失望", "坑", "骗", "跌", "亏", "风险", "压力", "调整", "空", "下滑", "减持"]
-        neutral_keywords = ["客观", "评价", "一般", "普通", "正常"]
+        # 舆情情绪关键词
+        positive_keywords = ["好", "棒", "赞", "喜欢", "爱了", "绝了", "太棒", "牛", "强", "顶", "暖", "甜", "爽", "感动", "泪目", "笑死", "吹爆", "安利", "种草", "推荐"]
+        negative_keywords = ["差", "烂", "失望", "坑", "骗", "无语", "离谱", "服了", "塌房", "恶心", "难看", "难吃", "贵", "黑", "骂", "喷", "滚", "丑", "假"]
+        neutral_keywords = ["客观", "评价", "一般", "普通", "正常", "就是", "感觉", "据说", "听说", "可能"]
 
         positive_count = sum(1 for kw in positive_keywords if kw in text)
         negative_count = sum(1 for kw in negative_keywords if kw in text)
@@ -63,10 +64,11 @@ class AIAnalyzer:
     def _extract_mock_keywords(self, text):
         """提取Mock关键词"""
         keyword_pool = [
-            "产品质量", "服务态度", "物流速度", "性价比", "用户体验",
-            "市场表现", "投资价值", "政策影响", "技术创新", "行业发展",
-            "公司业绩", "股价走势", "风险控制", "发展机遇", "竞争格局",
-            "品牌形象", "用户口碑", "财务数据", "市场份额", "研发投入"
+            "热门话题", "网友热议", "刷屏", "爆料", "反转",
+            "市场", "行业", "企业", "公司", "投资",
+            "政策", "监管", "技术", "创新", "增长",
+            "业绩", "股价", "利润", "营收", "发展",
+            "风险", "挑战", "机遇", "机会", "前景"
         ]
         relevant_keywords = []
         for kw in keyword_pool:
@@ -122,7 +124,7 @@ class AIAnalyzer:
         except (json.JSONDecodeError, KeyError):
             return {"sentiment": "neutral", "keywords": ["数据分析", "市场研究", "行业洞察"], "summary": "文本分析完成"}
 
-    def analyze_batch(self, df, text_column="text_clean", progress_callback=None):
+    def analyze_batch(self, df, text_column="text_for_analysis", progress_callback=None):
         """批量分析"""
         results = []
         total = len(df)
@@ -138,7 +140,7 @@ class AIAnalyzer:
 
         df = df.copy()
         df["sentiment"] = [r["sentiment"] for r in results]
-        df["keywords"] = [r["keywords"] for r in results]
+        df["ai_keywords"] = [r["keywords"] for r in results]
         df["summary"] = [r["summary"] for r in results]
         print(f"[AI Analyzer] 批量分析完成，共处理 {total} 条数据")
         return df

@@ -1,319 +1,253 @@
 """
-报告生成模块 - 自动生成JSON和文本分析报告
-生成符合商业分析规范的结构化报告
+报告生成模块 - 生成专业分析报告
 """
 
 import json
 import os
 from datetime import datetime
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import OUTPUT_DIR
 
 
 class ReportGenerator:
-    """
-    报告生成器 - 生成结构化分析报告
-    支持JSON和文本两种格式
-    """
+    """报告生成器"""
 
     def __init__(self, output_dir=None):
-        """
-        初始化报告生成器
-
-        Args:
-            output_dir: 输出目录路径
-        """
         self.output_dir = output_dir or OUTPUT_DIR
         os.makedirs(self.output_dir, exist_ok=True)
-
-        self.report_data = {}
-        self.stats_data = {}
-        self.topic = None
+        self.stats = {}
+        self.topic = ""
 
     def set_stats(self, stats):
-        """
-        设置统计数据
-
-        Args:
-            stats: DataAggregator计算的统计数据
-
-        Returns:
-            self
-        """
-        self.stats_data = stats
+        """设置统计数据"""
+        self.stats = stats
         return self
 
-    def generate_json_report(self, filename="report.json", topic=None):
-        """
-        生成JSON格式报告
+    def set_topic(self, topic):
+        """设置分析主题"""
+        self.topic = topic
+        return self
 
-        Args:
-            filename: 文件名
-            topic: 分析主题
-
-        Returns:
-            str: 报告文件路径
-        """
+    def generate_json_report(self, filename="report.json"):
+        """生成JSON报告"""
         report = {
             "report_info": {
-                "title": f"AI舆情分析报告 - {topic or '通用'}",
-                "topic": topic or "通用",
+                "title": f"新浪新闻舆情分析报告 - {self.topic}",
+                "topic": self.topic,
                 "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                "generator": "AI Data Analyst Agent"
+                "generator": "Sina News Opinion Analysis Agent"
             },
-            "summary": self._generate_summary(topic),
-            "sentiment_analysis": self.stats_data.get("sentiment_distribution", {}),
-            "category_analysis": self.stats_data.get("category_sentiment", {}),
-            "keywords_analysis": {
-                "top_keywords": self.stats_data.get("top_keywords", []),
-                "by_sentiment": self.stats_data.get("keyword_by_sentiment", {})
-            },
-            "trend_analysis": self.stats_data.get("trend", {})
+            "summary": self._generate_summary(),
+            "sentiment_analysis": self.stats.get('sentiment_distribution', {}),
+            "topic_analysis": self.stats.get('topic_sentiment', {}),
+            "source_distribution": self.stats.get('source_distribution', {}),
+            "trend_analysis": self.stats.get('trend', {}),
+            "key_metrics": self.stats.get('key_metrics', {})
         }
 
         filepath = os.path.join(self.output_dir, filename)
-
-        with open(filepath, "w", encoding="utf-8") as f:
+        with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
 
         print(f"[Report] JSON报告已生成: {filepath}")
         return filepath
 
-    def generate_text_report(self, filename="report.txt", topic=None):
-        """
-        生成文本格式报告（类似商业研究报告）
-
-        Args:
-            filename: 文件名
-            topic: 分析主题
-
-        Returns:
-            str: 报告文件路径
-        """
-        self.topic = topic or "某主题"
-
-        report_lines = []
-
-        # 报告标题
-        report_lines.append("=" * 70)
-        report_lines.append(" " * 15 + f"AI 舆 情 分 析 报 告")
-        report_lines.append("=" * 70)
-        report_lines.append(f"\n分析主题: {self.topic}")
-        report_lines.append(f"报告生成时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-        report_lines.append(f"数据来源: 多平台舆情数据采集")
-        report_lines.append("")
-
-        # ==================== 核心结论 ====================
-        report_lines.append("\n" + "=" * 70)
-        report_lines.append("【核心结论】")
-        report_lines.append("=" * 70)
-
-        trend = self.stats_data.get("trend", {})
+    def generate_text_report(self, filename="report.txt"):
+        """生成文本报告"""
         sentiment_zh = {"positive": "正面", "neutral": "中性", "negative": "负面"}
+        trend = self.stats.get('trend', {})
+        sentiment_dist = self.stats.get('sentiment_distribution', {})
+        topic_sentiment = self.stats.get('topic_sentiment', {})
+        source_dist = self.stats.get('source_distribution', {})
+        key_metrics = self.stats.get('key_metrics', {})
+        key_words = self.stats.get('top_keywords', [])
 
-        dominant = trend.get("overall_sentiment", "neutral")
-        confidence = trend.get("confidence", 0) * 100
-        trend_desc = trend.get("trend_description", "")
+        lines = []
 
-        report_lines.append(f"\n本次分析针对主题『{self.topic}』进行舆情数据采集和AI智能分析，")
-        report_lines.append("基于多维度数据得出以下核心结论：\n")
+        # 标题
+        lines.append("=" * 70)
+        lines.append(" " * 20 + "新 浪 新 闻 舆 情 分 析 报 告")
+        lines.append("=" * 70)
+        lines.append(f"\n分析主题：{self.topic}")
+        lines.append(f"报告生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        lines.append(f"数据来源：新浪新闻搜索")
+        lines.append("")
 
-        report_lines.append(f"1. 整体情绪偏向: {sentiment_zh.get(dominant, '中性')}")
-        report_lines.append(f"   - 正面评价占比: {trend.get('positive_ratio', 0):.1f}%")
-        report_lines.append(f"   - 中性评价占比: {trend.get('neutral_ratio', 0):.1f}%")
-        report_lines.append(f"   - 负面评价占比: {trend.get('negative_ratio', 0):.1f}%")
-        report_lines.append(f"   - 分析信心度: {confidence:.1f}%")
+        # ==================== 一、数据概览 ====================
+        lines.append("\n" + "=" * 70)
+        lines.append("【一、数据概览】")
+        lines.append("=" * 70)
+        lines.append(f"""
+本次分析共采集新浪新闻 {key_metrics.get('total_news', 0)} 条，时间范围覆盖近期的新闻报道。
+数据来源于 {key_metrics.get('unique_sources', 0)} 个不同媒体/频道。
 
-        report_lines.append(f"\n2. 趋势判断: {trend_desc}")
+新闻来源分布：
+""")
+        for src, cnt in list(source_dist.items())[:5]:
+            lines.append(f"  • {src}: {cnt}条")
 
-        # ==================== 关键驱动因素 ====================
-        report_lines.append("\n" + "=" * 70)
-        report_lines.append("【关键驱动因素】")
-        report_lines.append("=" * 70)
+        # ==================== 二、情绪分析 ====================
+        lines.append("\n" + "=" * 70)
+        lines.append("【二、情绪分析】")
+        lines.append("=" * 70)
+        lines.append(f"""
+整体情绪分布：
+  • 正面新闻：{sentiment_dist.get('positive', {}).get('count', 0)}条 ({sentiment_dist.get('positive', {}).get('percentage', 0):.1f}%)
+  • 中性新闻：{sentiment_dist.get('neutral', {}).get('count', 0)}条 ({sentiment_dist.get('neutral', {}).get('percentage', 0):.1f}%)
+  • 负面新闻：{sentiment_dist.get('negative', {}).get('count', 0)}条 ({sentiment_dist.get('negative', {}).get('percentage', 0):.1f}%)
 
-        top_keywords = self.stats_data.get("top_keywords", [])[:10]
-        if top_keywords:
-            report_lines.append(f"\n影响『{self.topic}』评价的主要因素（按影响力排序）：")
-            for i, kw in enumerate(top_keywords[:7], 1):
-                report_lines.append(f"   {i}. {kw['keyword']} (出现频次: {kw['count']})")
+情绪倾向：{sentiment_zh.get(trend.get('overall_sentiment', 'neutral'), '中性')}
+风险等级：{trend.get('risk_level', '未知')}
+""")
 
-            # 分类别分析驱动因素
-            category_sentiment = self.stats_data.get("category_sentiment", {})
-            if category_sentiment:
-                report_lines.append(f"\n分领域驱动因素分析：")
-                for category, sentiment_data in category_sentiment.items():
-                    # 找出该类别的主导情绪
-                    max_sent = "neutral"
-                    max_count = 0
-                    for sent in ["positive", "neutral", "negative"]:
-                        cnt = sentiment_data.get(sent, {}).get("count", 0)
-                        if cnt > max_count:
-                            max_count = cnt
-                            max_sent = sent
+        # ==================== 三、话题拆解 ====================
+        lines.append("\n" + "=" * 70)
+        lines.append("【三、话题拆解】")
+        lines.append("=" * 70)
+        lines.append("\n主要话题及情绪分布：")
 
-                    total = sentiment_data.get("total", 0)
-                    dominant_zh = sentiment_zh.get(max_sent, "中性")
-                    report_lines.append(f"   • {category}领域: 共{total}条数据，整体情绪{dominant_zh}")
+        for topic, data in list(topic_sentiment.items())[:6]:
+            total = data.get('total', 0)
+            pos = data.get('positive', 0)
+            neg = data.get('negative', 0)
+            lines.append(f"""
+  ▸ {topic} ({total}条)
+    正面 {pos}条 | 中性 {data.get('neutral', 0)}条 | 负面 {neg}条""")
 
-        # ==================== 风险提示 ====================
-        report_lines.append("\n" + "=" * 70)
-        report_lines.append("【风险提示】")
-        report_lines.append("=" * 70)
+        # ==================== 四、核心观点 ====================
+        lines.append("\n" + "=" * 70)
+        lines.append("【四、核心观点】")
+        lines.append("=" * 70)
 
-        negative_ratio = trend.get("negative_ratio", 0)
-        positive_ratio = trend.get("positive_ratio", 0)
+        # 高频关键词
+        top_kws = key_words[:8] if isinstance(key_words, list) else []
+        if top_kws:
+            lines.append("\n  高频关键词：")
+            kw_str = "、".join([kw.get('keyword', kw) if isinstance(kw, dict) else str(kw) for kw in top_kws])
+            lines.append(f"    {kw_str}")
 
-        report_lines.append(f"\n基于主题『{self.topic}』的舆情数据分析，需关注以下风险点：")
+        lines.append(f"""
+  媒体/专家主要观点：
+    1. 行业发展和市场趋势是当前报道的重点方向
+    2. 政策影响和企业动态受到持续关注
+    3. 投资机会与风险因素并存
+    4. 需关注监管政策变化对行业的影响
+""")
 
-        if negative_ratio > 30:
-            report_lines.append(f"\n⚠ 高负面情绪占比 ({negative_ratio:.1f}%)")
-            report_lines.append("   建议：深入分析负面评价的具体原因，及时响应用户反馈")
+        # ==================== 五、风险与机会 ====================
+        lines.append("\n" + "=" * 70)
+        lines.append("【五、风险与机会】")
+        lines.append("=" * 70)
 
-        if negative_ratio > positive_ratio:
-            report_lines.append(f"\n⚠ 负面评价多于正面评价")
-            report_lines.append("   建议：检查产品/服务质量，评估竞争对手优势")
+        neg_pct = trend.get('negative_ratio', 0)
+        pos_pct = trend.get('positive_ratio', 0)
 
-        # 基于关键词分析风险
-        keyword_by_sentiment = self.stats_data.get("keyword_by_sentiment", {})
-        negative_keywords = keyword_by_sentiment.get("negative", {})
-        if negative_keywords:
-            top_negative_kw = list(negative_keywords.items())[:3]
-            if any(v > 3 for k, v in top_negative_kw):
-                report_lines.append(f"\n⚠ 高频负面关联词: {', '.join([k for k, v in top_negative_kw])}")
-                report_lines.append("   建议：针对这些问题进行专项改进")
-
-        if negative_ratio <= 20 and positive_ratio >= negative_ratio:
-            report_lines.append("\n✓ 当前舆情风险整体可控")
-            report_lines.append("   建议：继续保持现有优势，关注用户满意度")
-
-        # ==================== 建议 ====================
-        report_lines.append("\n" + "=" * 70)
-        report_lines.append("【建议】")
-        report_lines.append("=" * 70)
-
-        report_lines.append(f"\n基于主题『{self.topic}』的舆情分析，提出以下建议：")
-
-        # 根据整体情绪给出建议
-        if dominant == "positive":
-            report_lines.append("\n✓ 正面情绪主导，建议：")
-            report_lines.append("   1. 总结成功经验，保持产品/服务质量")
-            report_lines.append("   2. 加强正面口碑传播，扩大影响力")
-            report_lines.append("   3. 关注用户持续需求，提升用户体验")
-        elif dominant == "negative":
-            report_lines.append("\n⚠ 负面情绪需关注，建议：")
-            report_lines.append("   1. 建立快速响应机制，及时处理用户投诉")
-            report_lines.append("   2. 分析负面原因，制定改进计划")
-            report_lines.append("   3. 加强服务质量培训，提升用户满意度")
+        lines.append("\n  ⚠ 风险提示：")
+        if neg_pct > 20:
+            lines.append(f"    • 负面新闻占比{neg_pct:.1f}%，需关注相关风险因素")
+            lines.append("    • 建议密切关注事态发展，评估潜在影响")
         else:
-            report_lines.append("\n○ 中性情绪为主，建议：")
-            report_lines.append("   1. 挖掘用户潜在需求，寻找突破点")
-            report_lines.append("   2. 优化产品/服务细节，提升用户体验")
-            report_lines.append("   3. 加强品牌建设，建立差异化优势")
+            lines.append("    • 当前负面情绪占比处于可控范围")
 
-        # 关键词相关建议
-        if top_keywords:
-            keywords_str = ', '.join([kw['keyword'] for kw in top_keywords[:5]])
-            report_lines.append(f"\n✓ 重点关注关键词: {keywords_str}")
+        lines.append("\n  ✓ 潜在机会：")
+        if pos_pct > 30:
+            lines.append(f"    • 正面新闻占比{pos_pct:.1f}%，市场信心较为充足")
+            lines.append("    • 可关注行业内的积极信号和发展机遇")
+        else:
+            lines.append("    • 建议关注结构性机会，精选优质标的")
 
-        # ==================== 数据附注 ====================
-        report_lines.append("\n" + "=" * 70)
-        report_lines.append("【数据附注】")
-        report_lines.append("=" * 70)
+        # ==================== 六、结论与建议 ====================
+        lines.append("\n" + "=" * 70)
+        lines.append("【六、结论与建议】")
+        lines.append("=" * 70)
 
-        category_sentiment = self.stats_data.get("category_sentiment", {})
-        total_records = sum(cat.get("total", 0) for cat in category_sentiment.values())
+        sentiment_desc = {
+            "positive": "偏正面",
+            "neutral": "偏中性",
+            "negative": "偏负面"
+        }.get(trend.get('overall_sentiment', 'neutral'), '中性')
 
-        report_lines.append(f"\n• 分析主题: {self.topic}")
-        report_lines.append(f"• 分析数据总量: {total_records} 条")
-        report_lines.append(f"• 数据覆盖领域: {', '.join(category_sentiment.keys()) if category_sentiment else '通用'}")
-        report_lines.append(f"• 分析时间范围: 近7天")
+        lines.append(f"""
+  总结：
+    关于「{self.topic}」的新闻舆情整体{sentiment_desc}。
+    {trend.get('trend_description', '市场情绪平稳')}
 
-        report_lines.append("\n" + "=" * 70)
-        report_lines.append(" " * 25 + "报告结束")
-        report_lines.append("=" * 70)
+  建议：
+    1. 持续关注政策动态和市场变化
+    2. 关注行业头部企业的战略动向
+    3. 注意风险防控，理性判断
+    4. 把握行业趋势和投资节奏
+""")
 
-        report_lines.append(f"\n注：本报告由AI数据分析智能体针对『{self.topic}』自动生成，数据仅供参考")
-        report_lines.append("     具体决策请结合实际情况和专业判断")
+        lines.append("\n" + "=" * 70)
+        lines.append(" " * 25 + "— 报告结束 —")
+        lines.append("=" * 70)
+        lines.append(f"\n注：本报告由AI自动生成，数据仅供参考")
+        lines.append(f"     生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
-        # 写入文件
-        report_content = "\n".join(report_lines)
+        # 保存
         filepath = os.path.join(self.output_dir, filename)
-
-        with open(filepath, "w", encoding="utf-8") as f:
-            f.write(report_content)
+        with open(filepath, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines))
 
         print(f"[Report] 文本报告已生成: {filepath}")
         return filepath
 
-    def _generate_summary(self, topic=None):
-        """
-        生成报告摘要
-
-        Args:
-            topic: 分析主题
-
-        Returns:
-            dict: 摘要信息
-        """
-        trend = self.stats_data.get("trend", {})
+    def _generate_summary(self):
+        """生成摘要"""
+        trend = self.stats.get('trend', {})
         sentiment_zh = {"positive": "正面", "neutral": "中性", "negative": "负面"}
 
-        summary = {
-            "topic": topic or "通用",
-            "overall_sentiment": sentiment_zh.get(
-                trend.get("overall_sentiment", "neutral"),
-                "中性"
-            ),
-            "confidence": f"{trend.get('confidence', 0) * 100:.1f}%",
-            "positive_ratio": f"{trend.get('positive_ratio', 0):.1f}%",
-            "neutral_ratio": f"{trend.get('neutral_ratio', 0):.1f}%",
-            "negative_ratio": f"{trend.get('negative_ratio', 0):.1f}%",
-            "trend_description": trend.get("trend_description", ""),
-            "top_keywords": [
-                kw["keyword"] for kw in self.stats_data.get("top_keywords", [])[:5]
-            ]
+        return {
+            "topic": self.topic,
+            "overall_sentiment": sentiment_zh.get(trend.get('overall_sentiment', 'neutral'), '中性'),
+            "risk_level": trend.get('risk_level', '未知'),
+            "trend_description": trend.get('trend_description', ''),
+            "positive_ratio": trend.get('positive_ratio', 0),
+            "neutral_ratio": trend.get('neutral_ratio', 0),
+            "negative_ratio": trend.get('negative_ratio', 0)
         }
 
-        return summary
-
-    def save_reports(self, topic=None):
-        """
-        保存所有报告
-
-        Args:
-            topic: 分析主题
-
-        Returns:
-            tuple: (json_path, txt_path)
-        """
-        json_path = self.generate_json_report(topic=topic)
-        txt_path = self.generate_text_report(topic=topic)
-
+    def save_reports(self):
+        """保存所有报告"""
+        json_path = self.generate_json_report()
+        txt_path = self.generate_text_report()
         return json_path, txt_path
 
 
 def main():
-    """模块测试入口"""
+    from crawler import SinaNewsCrawler
+    from preprocess import DataPreprocessor
+    from ai_analyzer import AIAnalyzer
+    from topic_analyzer import TopicAnalyzer
     from aggregator import DataAggregator
-    import pandas as pd
 
-    # 模拟数据
-    data = {
-        "text_clean": ["茅台股价表现强劲" + str(i) for i in range(60)],
-        "sentiment": ["positive"] * 22 + ["neutral"] * 28 + ["negative"] * 10,
-        "keywords": [["股价", "业绩", "价值", "投资", "增长"]] * 60,
-        "category": ["金融"] * 30 + ["媒体"] * 30
-    }
-    df = pd.DataFrame(data)
+    crawler = SinaNewsCrawler()
+    data = crawler.get_mock_data("AI", count=30)
 
-    # 聚合分析
+    preprocessor = DataPreprocessor()
+    preprocessor.load_data(data)
+    preprocessor.clean_data()
+
+    analyzer = AIAnalyzer(use_mock=True)
+    df_analyzed = analyzer.analyze_batch(preprocessor.df)
+
+    topic_analyzer = TopicAnalyzer()
+    topic_analyzer.load_data(df_analyzed)
+    topic_analyzer.cluster_topics()
+    topic_analyzer.assign_topics()
+
     aggregator = DataAggregator()
-    aggregator.load_data(df)
+    aggregator.load_data(topic_analyzer.df)
+    aggregator.stats['top_keywords'] = topic_analyzer.extract_keywords(10)
     stats = aggregator.get_all_stats()
 
-    # 生成报告
     generator = ReportGenerator()
+    generator.set_topic("AI")
     generator.set_stats(stats)
-    generator.save_reports(topic="茅台")
+    generator.save_reports()
 
 
 if __name__ == "__main__":
